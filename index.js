@@ -41,7 +41,11 @@ async function startBot() {
     const client = new Client();
     console.log("Attempting to log into LinkedIn...");
     
-    await client.login.userPass({ sessionCookie: process.env.LI_AT_COOKIE });
+    await client.login.userPass({ 
+    sessionCookie: process.env.LI_AT_COOKIE,
+    username: "auto_greeter",
+    useCache: false 
+    });
     
     botStatus = "ONLINE - Monitoring 24/7";
     console.log("Logged into LinkedIn successfully!");
