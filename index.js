@@ -14,8 +14,8 @@ app.get('/', (req, res) => {
             
                 
                     🤖 Auto-Greeter Dashboard
-                    Status: ${botStatus}
-                    Message: ${process.env.GREETING_MESSAGE || "Not set!"}
+                    Status: ` + botStatus + `
+                    Message: ` + (process.env.GREETING_MESSAGE || "Not set!") + `
                 
             
         
@@ -24,7 +24,7 @@ app.get('/', (req, res) => {
 
 // Start the server FIRST, then safely try to start the bot
 app.listen(PORT, () => {
-    console.log(\`Dashboard running on port \${PORT}\`);
+    console.log("Dashboard running on port " + PORT);
     
     startBot().catch(err => {
         // If the bot crashes, keep the server alive and log the error
