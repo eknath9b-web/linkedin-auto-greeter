@@ -44,6 +44,7 @@ async function startBot() {
     await client.login.userPass({ 
     sessionCookie: process.env.LI_AT_COOKIE,
     username: "auto_greeter",
+    password: "fake_password_123", // Tricks the library into passing the check
     useCache: false 
     });
     
